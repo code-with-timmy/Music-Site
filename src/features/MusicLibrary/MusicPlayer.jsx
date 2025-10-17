@@ -1,9 +1,10 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
-import { getCurrentMusic } from "./musicSlice";
+import { changeMusic, getCurrentMusic, getMusicCollection } from "./musicSlice";
 import { useEffect, useRef, useState } from "react";
 
 function MusicPlayer() {
+  const dispatch = useDispatch();
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
   const [progressLevel, setProgressLevel] = useState(0);
@@ -11,6 +12,8 @@ function MusicPlayer() {
   const [audioVolume, setAudioVolume] = useState(0.6);
 
   const currentMusic = useSelector(getCurrentMusic);
+  const myCollection = useSelector(getMusicCollection);
+
   const currentAudio = useRef(null);
   const animationRef = useRef(null);
 
@@ -56,6 +59,14 @@ function MusicPlayer() {
     currentAudio.current.play();
   }
 
+  function getRandomMusicFromPreviousPlayed() {
+    if (myCollection.length < 0) return;
+    const getRandomMusic =
+      myCollection[Math.floor(Math.random() * myCollection.length)];
+
+    dispatch(changeMusic(getRandomMusic));
+  }
+
   return (
     <>
       <div className="fixed h-[120px] md:p-6 p-4 bottom-0 items-center right-0 grid grid-cols-2 md:grid-cols-3 justify-between w-full z-50 bg-[rgba(29,33,35,0.3)] border border-[rgba(255,255,255,0.1)] backdrop-blur-[15px]">
@@ -68,6 +79,7 @@ function MusicPlayer() {
           musicPlaying={musicPlaying}
           progressLevel={progressLevel}
           duration={duration}
+          getRandomMusicFromPreviousPlayed={getRandomMusicFromPreviousPlayed}
         />
         <MusicVolumeUi
           audioVolume={audioVolume}
@@ -133,6 +145,7 @@ function MusicPlayerUI({
   handlePlay,
   musicPlaying,
   progressLevel,
+  getRandomMusicFromPreviousPlayed,
 }) {
   return (
     <div className="w-full flex md:flex-col max-md:justify-end md:justify-center items-center gap-4">
@@ -221,7 +234,10 @@ function MusicPlayerUI({
             />
           </svg>
         </button>
-        <button className="max-md:hidden">
+        <button
+          className="max-md:hidden"
+          onClick={getRandomMusicFromPreviousPlayed}
+        >
           <svg
             width="16"
             height="17"

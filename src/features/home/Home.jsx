@@ -1,11 +1,11 @@
 import { useLoaderData } from "react-router-dom";
 import playimage from "../../assets/playlist.png";
-import ScrollBar from "../../ui/ScrollBar";
+import ScrollBar from "../../ui/PlayListScrollBar";
 import {
   getNewRelease,
   getCountryList,
   getTopTracks,
-} from "../../services/apiTopChart";
+} from "../../services/apiMusicPlayList";
 import TopChart from "./TopChart";
 
 const defaultCountryList = [
@@ -382,12 +382,17 @@ function Home() {
   const { countryList, topTracks, newRelease } = useLoaderData();
   return (
     <div>
-      <PlayListFeatures topTracks={defaultTopChart} />
+      <PlayListFeatures
+        topTracks={topTracks.length > 0 ? topTracks : defaultTopChart}
+      />
       <ScrollBar
         title="Popular in your country"
-        playList={defaultCountryList}
+        playList={countryList.length > 0 ? countryList : defaultCountryList}
       />
-      <ScrollBar title="New releases" playList={defaultCountryList} />
+      <ScrollBar
+        title="New releases"
+        playList={newRelease.length > 0 ? newRelease : defaultCountryList}
+      />
     </div>
   );
 }
