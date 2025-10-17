@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply text-white;
+
+  background-color: rgba(29, 33, 35, 1);
+}
+
+body {
+  @apply font-quicksand;
+}
